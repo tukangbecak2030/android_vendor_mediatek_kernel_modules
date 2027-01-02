@@ -12,9 +12,8 @@ void mtk_cam_req_reset(struct media_request *req)
 
 	INIT_LIST_HEAD(&cam_req->list);
 
-	strncpy(cam_req->debug_str, req->debug_str,
-		sizeof(cam_req->debug_str) - 1);
-	cam_req->debug_str[sizeof(cam_req->debug_str) - 1] = '\0';
+	strscpy(cam_req->debug_str, req->debug_str,
+		sizeof(cam_req->debug_str));
 
 	cam_req->is_buf_empty = 0;
 	cam_req->used_ctx = 0;

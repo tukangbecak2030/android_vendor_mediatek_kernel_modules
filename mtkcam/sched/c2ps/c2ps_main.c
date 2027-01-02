@@ -172,7 +172,7 @@ static void c2ps_notifier_add_task(
 	tsk_info->is_dynamic_tid = is_dynamic_tid;
 	tsk_info->is_enable_dep_thread = is_enable_dep_thread;
 	mutex_init(&tsk_info->mlock);
-	strncpy(tsk_info->task_name, task_name, sizeof(tsk_info->task_name));
+	strscpy_pad(tsk_info->task_name, task_name, sizeof(tsk_info->task_name));
 
 	if (unlikely(c2ps_add_task_info(tsk_info))) {
 		C2PS_LOGE("add task failed\n");

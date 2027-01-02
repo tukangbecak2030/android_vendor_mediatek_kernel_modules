@@ -902,8 +902,7 @@ static int mtk_ccu_load(struct rproc *rproc, const struct firmware *fw)
 			"load CCU binary fail(%d,0x%lx,0x%lx,0x%lx), clock: 0x%x",
 			ret, res.a1, res.a2, res.a3, clks);
 		if (rc < 0) {
-			strncpy(error_desc, "load CCU binary fail", ERROR_DESC_LEN);
-			error_desc[ERROR_DESC_LEN - 1] = 0;
+			strscpy(error_desc, "load CCU binary fail", ERROR_DESC_LEN);
 		}
 		dev_err(ccu->dev, "%s\n", error_desc);
 #if IS_ENABLED(CONFIG_MTK_AEE_FEATURE)

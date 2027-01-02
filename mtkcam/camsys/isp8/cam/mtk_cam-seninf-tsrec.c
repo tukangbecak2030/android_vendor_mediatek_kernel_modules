@@ -1585,7 +1585,7 @@ static void tsrec_workqueue_init(const unsigned int tsrec_no)
 		return;
 
 	ptr = alloc_workqueue(
-		"tsrec-wq", WQ_HIGHPRI | WQ_CPU_INTENSIVE, 0);
+		"tsrec-wq", WQ_HIGHPRI | WQ_CPU_INTENSIVE | WQ_PERCPU, 0);
 	//	"tsrec-wq", WQ_HIGHPRI | WQ_UNBOUND, 0);
 	// ptr = alloc_ordered_workqueue(
 	//	"tsrec-wq", WQ_HIGHPRI | WQ_FREEZABLE);

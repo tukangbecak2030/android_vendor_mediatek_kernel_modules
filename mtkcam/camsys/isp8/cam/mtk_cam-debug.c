@@ -645,7 +645,8 @@ static int mtk_cam_write_header(struct mtk_cam_dump_param *p,
 				struct mtk_cam_dump_header *hdr,
 				size_t buf_size)
 {
-	strncpy(hdr->desc, p->desc, sizeof(hdr->desc) - 1);
+	memcpy_and_pad(hdr->desc, sizeof(hdr->desc) - 1, p->desc,
+		       strnlen(p->desc, sizeof(hdr->desc) - 1), 0);
 
 	hdr->request_fd = p->request_fd;
 	hdr->stream_id = p->stream_id;

@@ -2606,7 +2606,7 @@ void adaptor_sensor_init(struct adaptor_ctx *ctx)
 #ifdef __XIAOMI_CAMERA__
 	flush_work(&ctx->init_work);
 	if(!ctx->is_sensor_inited) {
-		queue_work(system_wq, &ctx->init_work);
+		queue_work(system_percpu_wq, &ctx->init_work);
 		if(!parallel_setting_enable)
 			flush_work(&ctx->init_work);
 	}

@@ -149,7 +149,7 @@ static void mtk_rpmsg_destroy_ept(struct rpmsg_endpoint *ept)
 	mutex_unlock(&mtk_subdev->endpoints_lock);
 }
 
-static int mtk_rpmsg_send(struct rpmsg_endpoint *ept, void *data, int len)
+static int mtk_rpmsg_send(struct rpmsg_endpoint *ept, const void *data, int len)
 {
 	struct mtk_ccd_rpmsg_endpoint *mept = to_mtk_rpmsg_endpoint(ept);
 	struct mtk_rpmsg_rproc_subdev *mtk_subdev = mept->mtk_subdev;
@@ -157,7 +157,7 @@ static int mtk_rpmsg_send(struct rpmsg_endpoint *ept, void *data, int len)
 	return mtk_subdev->ops->ccd_send(mtk_subdev, mept, data, len, 0);
 }
 
-static int mtk_rpmsg_trysend(struct rpmsg_endpoint *ept, void *data, int len)
+static int mtk_rpmsg_trysend(struct rpmsg_endpoint *ept, const void *data, int len)
 {
 	struct mtk_rpmsg_rproc_subdev *mtk_subdev =
 		to_mtk_rpmsg_endpoint(ept)->mtk_subdev;
@@ -326,7 +326,7 @@ mtk_rpmsg_create_rpmsgdev(struct mtk_rpmsg_rproc_subdev *mtk_subdev,
 	rpdev->src = ret;
 	rpdev->ops = &mtk_rpmsg_device_ops;
 	rpdev->dst = info->dst;
-	strncpy(rpdev->id.name, info->name, RPMSG_NAME_SIZE);
+	strscpy_pad(rpdev->id.name, info->name, RPMSG_NAME_SIZE);
 
 	rpdev->dev.of_node =
 		mtk_rpmsg_match_device_subnode(pdev->dev.of_node, info->name);
@@ -490,7 +490,7 @@ mtk_rpmsg_create_rproc_subdev(struct platform_device *pdev,
 	struct rpmsg_channel_info rp_info;
 	int ret = 0;
 
-	strncpy(rp_info.name, "mtk_ccd_msgdev", RPMSG_NAME_SIZE);
+	strscpy_pad(rp_info.name, "mtk_ccd_msgdev", RPMSG_NAME_SIZE);
 	rp_info.src = MTK_CCD_MSGDEV_ADDR;
 	rp_info.dst = RPMSG_ADDR_ANY;
 

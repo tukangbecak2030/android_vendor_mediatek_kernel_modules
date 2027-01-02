@@ -377,7 +377,8 @@ void mtk_cam_event_error(struct mtk_cam_ctrl *cam_ctrl, const char *msg)
 		.type = V4L2_EVENT_ERROR,
 	};
 
-	strncpy(event.u.data, msg, min(strlen(msg), sizeof(event.u.data)));
+	memcpy_and_pad(event.u.data, sizeof(event.u.data) - 1, msg,
+		       strnlen(msg, sizeof(event.u.data) - 1), 0);
 	event.u.data[63] = '\0';
 
 	if (ctx->has_raw_subdev)

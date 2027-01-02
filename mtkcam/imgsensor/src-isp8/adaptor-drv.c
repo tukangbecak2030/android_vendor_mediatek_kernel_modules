@@ -467,7 +467,7 @@ static void control_sensor(struct adaptor_ctx *ctx)
 	if (!ctx->is_sensor_scenario_inited && !ctx->is_streaming) {
 
 #ifdef __XIAOMI_CAMERA__
-	queue_work(system_wq, &ctx->ctrl_work);
+	queue_work(system_percpu_wq, &ctx->ctrl_work);
 	if(!parallel_setting_enable){
 		flush_work(&ctx->ctrl_work);
 	}

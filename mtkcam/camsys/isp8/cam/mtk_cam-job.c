@@ -6414,7 +6414,7 @@ int mtk_cam_job_fill_dump_param(struct mtk_cam_job *job,
 	memset(p, 0, sizeof(*p));
 
 	/* Common Debug Information*/
-	strncpy(p->desc, desc, sizeof(p->desc) - 1);
+	strscpy(p->desc, desc, sizeof(p->desc));
 
 	p->request_fd = job->req_info_id; /* TODO */
 	p->stream_id = job->src_ctx->stream_id;
