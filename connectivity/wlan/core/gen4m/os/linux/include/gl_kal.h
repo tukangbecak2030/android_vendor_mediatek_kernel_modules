@@ -1173,9 +1173,10 @@ static inline void kalCfg80211VendorEvent(void *pvPacket)
 
 /* string operation */
 #define kalStrCpy(dest, src)               strcpy(dest, src)
-static inline void kalStrnCpy(void *dest, const void *src, size_t n)
+static inline void *kalStrnCpy(void *dest, const void *src, size_t n)
 {
 	memcpy_and_pad(dest, n, src, strnlen(src, n), 0);
+	return dest;
 }
 #define kalStrCmp(ct, cs)                  strcmp(ct, cs)
 #define kalStrnCmp(ct, cs, n)              strncmp(ct, cs, n)

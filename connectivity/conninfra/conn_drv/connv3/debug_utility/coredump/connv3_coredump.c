@@ -493,8 +493,8 @@ check_driver_assert:
 		}
 	}
 	if (reason != NULL) {
-		memcpy_and_pad(ctx->issue_info.reason, CONNV3_ASSERT_REASON_SIZE - 1, reason,
-			       strnlen(reason, CONNV3_ASSERT_REASON_SIZE - 1), 0);
+		strscpy_pad(ctx->issue_info.reason, reason,
+			    sizeof(ctx->issue_info.reason));
 	}
 	if (snprintf(ctx->issue_info.subsys_tag, CONNV3_SUBSYS_TAG_SIZE, "%s", connv3_dump_mng_get_subsys_tag(ctx->conn_type)) < 0) {
 		pr_notice("[%s] snprintf failed\n", __func__);
