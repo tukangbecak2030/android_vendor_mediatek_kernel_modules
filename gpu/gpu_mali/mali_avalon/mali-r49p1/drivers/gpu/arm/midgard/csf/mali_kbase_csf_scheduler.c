@@ -2402,6 +2402,7 @@ static bool save_slot_cs(struct kbase_csf_cmd_stream_group_info const *const gin
 {
 	struct kbase_csf_cmd_stream_info *const stream = &ginfo->streams[queue->csi_index];
 	u32 status = kbase_csf_firmware_cs_output(stream, CS_STATUS_WAIT);
+	u32 blocked_reason;
 	bool is_waiting = false;
 
 	u64 cmd_ptr = kbase_csf_firmware_cs_output(stream, CS_STATUS_CMD_PTR_LO);
@@ -2412,7 +2413,11 @@ static bool save_slot_cs(struct kbase_csf_cmd_stream_group_info const *const gin
 	KBASE_KTRACE_ADD_CSF_GRP_Q(stream->kbdev, QUEUE_SYNC_UPDATE_WAIT_STATUS, queue->group,
 				   queue, status);
 
-	if (CS_STATUS_WAIT_SYNC_WAIT_GET(status) || CS_STATUS_WAIT_SB_MASK_GET(status)) {
+	blocked_reason = CS_STATUS_BLOCKED_REASON_REASON_GET(
+		kbase_csf_firmware_cs_output(stream, CS_STATUS_BLOCKED_REASON));
+
+	if (CS_STATUS_WAIT_SYNC_WAIT_GET(status) ||
+	    (blocked_reason == CS_STATUS_BLOCKED_ON_SB_WAIT)) {
 		queue->status_wait = status;
 		queue->sync_ptr =
 			kbase_csf_firmware_cs_output(stream, CS_STATUS_WAIT_SYNC_POINTER_LO);
@@ -2423,8 +2428,7 @@ static bool save_slot_cs(struct kbase_csf_cmd_stream_group_info const *const gin
 
 		queue->sb_status = CS_STATUS_SCOREBOARDS_NONZERO_GET(
 			kbase_csf_firmware_cs_output(stream, CS_STATUS_SCOREBOARDS));
-		queue->blocked_reason = CS_STATUS_BLOCKED_REASON_REASON_GET(
-			kbase_csf_firmware_cs_output(stream, CS_STATUS_BLOCKED_REASON));
+		queue->blocked_reason = blocked_reason;
 
 		if ((queue->blocked_reason == CS_STATUS_BLOCKED_ON_SB_WAIT) ||
 		    !evaluate_sync_update(queue)) {
