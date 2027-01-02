@@ -1977,8 +1977,8 @@ int mtk_p2p_cfg80211_start_ap(struct wiphy *wiphy,
 					 settings->inactivity_timeout,
 					 settings->beacon_interval,
 					 settings->dtim_period,
-					 settings->ht_required,
-					 settings->vht_required);
+					 settings->beacon.ht_required,
+					 settings->beacon.vht_required);
 
 		if (chandef) {
 			kalChannelFormatSwitch(chandef, chandef->chan,
