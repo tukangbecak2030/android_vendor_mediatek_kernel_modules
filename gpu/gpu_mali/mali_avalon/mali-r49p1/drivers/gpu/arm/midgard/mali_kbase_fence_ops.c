@@ -21,6 +21,7 @@
 
 #include <linux/atomic.h>
 #include <linux/list.h>
+#include <linux/rcupdate.h>
 #include <mali_kbase_fence.h>
 #include <mali_kbase.h>
 
@@ -55,12 +56,18 @@ static bool kbase_fence_enable_signaling(struct dma_fence *fence)
 }
 
 #if MALI_USE_CSF
-static void kbase_fence_release(struct dma_fence *fence)
+static void kbase_fence_free_rcu(struct rcu_head *rcu)
 {
-	struct kbase_kcpu_dma_fence *kcpu_fence = (struct kbase_kcpu_dma_fence *)fence;
+	struct kbase_kcpu_dma_fence *kcpu_fence =
+		container_of(rcu, struct kbase_kcpu_dma_fence, base.rcu);
 
 	kbase_kcpu_dma_fence_meta_put(kcpu_fence->metadata);
 	kfree(kcpu_fence);
+}
+
+static void kbase_fence_release(struct dma_fence *fence)
+{
+	call_rcu(&fence->rcu, kbase_fence_free_rcu);
 }
 
 extern const struct dma_fence_ops kbase_fence_ops; /* silence checker warning */

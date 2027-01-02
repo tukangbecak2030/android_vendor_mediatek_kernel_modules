@@ -29,6 +29,7 @@
 #include <linux/kernel.h>
 #include <linux/module.h>
 #include <linux/of_platform.h>
+#include <linux/rcupdate.h>
 #include <linux/types.h>
 #include <linux/oom.h>
 
@@ -384,6 +385,7 @@ void kbase_device_misc_term(struct kbase_device *kbdev)
 		unregister_oom_notifier(&kbdev->oom_notifier_block);
 
 #if MALI_USE_CSF && IS_ENABLED(CONFIG_SYNC_FILE)
+	rcu_barrier();
 	if (atomic_read(&kbdev->live_fence_metadata) > 0)
 		dev_warn(kbdev->dev, "Terminating Kbase device with live fence metadata!");
 #endif
