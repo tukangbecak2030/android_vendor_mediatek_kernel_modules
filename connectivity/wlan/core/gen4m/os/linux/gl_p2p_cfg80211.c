@@ -1979,18 +1979,6 @@ int mtk_p2p_cfg80211_start_ap(struct wiphy *wiphy,
 					 settings->dtim_period,
 					 settings->ht_required,
 					 settings->vht_required);
-#if KERNEL_VERSION(5, 8, 0) <= CFG80211_VERSION_CODE
-		i4Written += kalSnprintf(aucLogBuf + i4Written,
-					 LOG_BUFFER_SIZE - i4Written,
-					 " he[%d]",
-					 settings->he_required);
-#endif
-#if KERNEL_VERSION(5, 11, 0) <= CFG80211_VERSION_CODE
-		i4Written += kalSnprintf(aucLogBuf + i4Written,
-					 LOG_BUFFER_SIZE - i4Written,
-					 " sae_h2e[%d]",
-					 settings->sae_h2e_required);
-#endif
 
 		if (chandef) {
 			kalChannelFormatSwitch(chandef, chandef->chan,

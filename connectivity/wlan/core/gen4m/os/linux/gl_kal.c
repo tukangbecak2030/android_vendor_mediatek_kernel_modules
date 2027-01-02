@@ -14140,14 +14140,16 @@ void kalPrintSALog(const char *fmt, ...)
 	} else {
 		char sub_buffer[WIFI_LOG_MSG_MAX];
 
-		strncpy(sub_buffer, buffer,
-			WIFI_LOG_MSG_MAX - 1);
+		memcpy_and_pad(sub_buffer, WIFI_LOG_MSG_MAX - 1, buffer,
+			       strnlen(buffer, WIFI_LOG_MSG_MAX - 1), 0);
 		sub_buffer[WIFI_LOG_MSG_MAX - 1] = '\0';
 		kalPrintUTC(sub_buffer,
 			WIFI_LOG_MSG_MAX);
 
-		strncpy(sub_buffer, buffer + WIFI_LOG_MSG_MAX - 1,
-			WIFI_LOG_MSG_MAX - 1);
+		memcpy_and_pad(sub_buffer, WIFI_LOG_MSG_MAX - 1,
+			       buffer + WIFI_LOG_MSG_MAX - 1,
+			       strnlen(buffer + WIFI_LOG_MSG_MAX - 1,
+				       WIFI_LOG_MSG_MAX - 1), 0);
 		sub_buffer[WIFI_LOG_MSG_MAX - 1] = '\0';
 		kalPrintUTC(sub_buffer,
 			WIFI_LOG_MSG_MAX);

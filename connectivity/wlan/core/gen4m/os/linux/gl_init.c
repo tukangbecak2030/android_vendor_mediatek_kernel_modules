@@ -4680,9 +4680,10 @@ const struct net_device_ops wlan_netdev_ops = {
 	.ndo_stop = wlanStop,
 	.ndo_set_rx_mode = wlanSetMulticastList,
 	.ndo_get_stats = wlanGetStats,
-	.ndo_do_ioctl = wlanDoIOCTL,
 #if KERNEL_VERSION(5, 15, 0) <= LINUX_VERSION_CODE
 	.ndo_siocdevprivate = wlanDoPrivIOCTL,
+#else
+	.ndo_do_ioctl = wlanDoIOCTL,
 #endif
 	.ndo_start_xmit = wlanHardStartXmit,
 	.ndo_init = wlanInit,
@@ -6876,7 +6877,8 @@ uint32_t wlanConnac3XDownloadBufferBin(struct ADAPTER *prAdapter)
 				goto label_exit;
 			}
 			if(strcmp(aucEeprom, (uint8_t*) "EEPROM_MT7903.bin") == 0)
-				strncpy(aucEeprom, (uint8_t*) "BELLWETHER_EEPROM.bin", 32);
+				strscpy((char *)aucEeprom, "BELLWETHER_EEPROM.bin",
+					sizeof(aucEeprom));
 
 			DBGLOG(INIT, INFO, "gen BIN file name '%s' success\n", aucEeprom);
 		} else if (prChipInfo->constructBufferBinFileName(

@@ -265,7 +265,8 @@ int connv3_plt_pmic_parse_state_mt6991(char *buffer, int buf_sz)
 int connv3_plt_pmic_get_connsys_chip_info_mt6991(char *connsys_ecid, int connsys_ecid_size)
 {
 	if (connsys_chip_ecid_ready == true)
-		strncpy(connsys_ecid, connsys_chip_ecid, connsys_ecid_size);
+		memcpy_and_pad(connsys_ecid, connsys_ecid_size, connsys_chip_ecid,
+			       strnlen(connsys_chip_ecid, connsys_ecid_size), 0);
 
 	return 0;
 }
@@ -273,7 +274,8 @@ int connv3_plt_pmic_get_connsys_chip_info_mt6991(char *connsys_ecid, int connsys
 int connv3_plt_pmic_get_pmic_chip_info_mt6991(char *pmic_ecid, int pmic_ecid_size)
 {
 	if (connsys_pmic_ecid_ready == true)
-		strncpy(pmic_ecid, connsys_pmic_ecid, pmic_ecid_size);
+		memcpy_and_pad(pmic_ecid, pmic_ecid_size, connsys_pmic_ecid,
+			       strnlen(connsys_pmic_ecid, pmic_ecid_size), 0);
 
 	return 0;
 }

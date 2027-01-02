@@ -86,7 +86,7 @@ struct FsmEntity *allocFsmEntity(char *name, enum ModuleType eModuleType)
 		kfree(fsm);
 		return NULL;
 	}
-	strncpy(fsm->name, name, RFSM_NAME_MAX_LEN);
+	strscpy_pad(fsm->name, name, RFSM_NAME_MAX_LEN);
 	fsm->eModuleType = eModuleType;
 	fsm->fgReady = false;
 	fsm->notifyFunc = NULL;
